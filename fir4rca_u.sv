@@ -1,52 +1,87 @@
 // ECE260A Lab 3
 // keep the same input and output and the same input and output registers
 // change the combinational addition part to something more optimal
-// refer to Fig. 11.42(a) in W&H 
+// refer to Fig. 11.42(a) in W&H
 module fir4rca_u #(parameter w=16)(
-  input                      clk, 
+  input                      clk,
                              reset,
   input         [w-1:0] a,
   output logic  [w+1:0] s);
 // delay pipeline for input a
   logic         [w-1:0] ar, br, cr, dr;
 
-// RIPPLE CARRY ADDER LOGIC 
+// RIPPLE CARRY ADDER LOGIC
 
-  logic         [w-1:0] rca1_s,  rca2_s; 
-  logic         [w  :0] rca1_co, rca2_co;
+  logic         [w-1:0] csa1_s; //csa1 sum vector
+  logic         [w:0]   csa1_c; //csa1 carry vector
+  logic         [w:0]   csa2_s; //csa2 sum vector
+  logic         [w+1:0] csa2_c; //csa2 carry vector
+
+  localparam n = w+2;
+  localparam NB = (n+3)/4;
+  localparam NP = NB*4;
+
+  logic         [n-1:0] cla_x;
+  logic         [NP-1:0] xp, yp,g,p,c,sp;
+  logic         [NB-1:0] GG, PP;
+  logic         [NB:0]  gc;
+  logic                 acc,prod;
 
   logic         [w+1:0] sum;
 
   always_comb begin
-    rca1_co[0] = 0;
+    csa1_c[0] = 1'b0;
     for(int i=0; i<w; i++)
-      {rca1_co[i+1],rca1_s[i]} = ar[i]+br[i]+rca1_co[i];
+      {csa1_c[i+1],csa1_s[i]} = ar[i]+br[i]+cr[i];
   end
   always_comb begin
-    rca2_co[0] = 0;
+    csa2_c[0] = 1'b0;
     for(int i=0; i<w; i++)
-      {rca2_co[i+1],rca2_s[i]} = cr[i]+dr[i]+rca2_co[i];
-  end
-  always_comb
-    sum = {rca1_co[w],rca1_s} + {rca2_co[w],rca2_s};
- 
-// END OF RIPPLE CARRY ADDER
+      {csa2_c[i+1],csa2_s[i]} = csa1_s[i]+csa1_c[i]+dr[i];
+    csa2_s[w] = csa1_c[w];
+    csa2_c[w+1] = 1'b0;
 
+
+
+
+
+  cla_x = {1'b0, csa2_s};
+  xp = '0; yp = '0
+  xp[n-1:0] = cla_x;
+  yp[n-1:0] = csa2_c;
+
+  g = xp & yp;
+  p = xp ^ yp;
+
+
+
+  for (intk=0; k<NB; k++)
+	GG[k] = g[4*k+3] | (p[4*k+3]&g[4*k + 2]) | (p[4*k + 3] & p[4*k + 2] & g[4*k + 1]) | (p(4*k + 3] & p[4*k+2] & p[4*k + 1] & g[4*k]);
+        PP[k] = &p[4*k +:4];
+  end
+
+
+           
+
+  end	  
+
+
+  
 // sequential logic -- standardized for everyone
-  always_ff @(posedge clk)			// or just always -- always_ff tells tools you intend D flip flops
-    if(reset) begin					// reset forces all registers to 0 for clean start of test
-	  ar <= 'b0;
-	  br <= 'b0;
-	  cr <= 'b0;
-	  dr <= 'b0;
-	  s  <= 'b0;
+  always_ff @(posedge clk)
+    if(reset) begin
+      ar <= 'b0;
+      br <= 'b0;
+      cr <= 'b0;
+      dr <= 'b0;
+      s  <= 'b0;
     end
-    else begin					    // normal operation -- Dffs update on posedge clk
-	  ar <= a;						// the chain will always hold the four most recent incoming data samples
-	  br <= ar;
-	  cr <= br;
-	  dr <= cr;
-	  s  <= sum; 
-	end
+    else begin
+      ar <= a;
+      br <= ar;
+      cr <= br;
+      dr <= cr;
+      s  <= sum;
+    end
 
 endmodule
