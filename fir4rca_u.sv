@@ -46,7 +46,7 @@ module fir4rca_u #(parameter w=16)(
 
 
   cla_x = {1'b0, csa2_s};
-  xp = '0; yp = '0
+  xp = '0; yp = '0;
   xp[n-1:0] = cla_x;
   yp[n-1:0] = csa2_c;
 
