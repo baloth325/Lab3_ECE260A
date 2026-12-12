@@ -55,7 +55,7 @@ module fir4rca_u #(parameter w=16)(
 
 
 
-  for (intk=0; k<NB; k++) begin
+  for (int k=0; k<NB; k++) begin
 	GG[k] = g[4*k+3] | (p[4*k+3]&g[4*k + 2]) | (p[4*k + 3] & p[4*k + 2] & g[4*k + 1]) | (p[4*k + 3] & p[4*k+2] & p[4*k + 1] & g[4*k]);
         PP[k] = &p[4*k +:4];
   end
