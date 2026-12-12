@@ -55,15 +55,42 @@ module fir4rca_u #(parameter w=16)(
 
 
 
-  for (intk=0; k<NB; k++)
+  for (intk=0; k<NB; k++) begin
 	GG[k] = g[4*k+3] | (p[4*k+3]&g[4*k + 2]) | (p[4*k + 3] & p[4*k + 2] & g[4*k + 1]) | (p(4*k + 3] & p[4*k+2] & p[4*k + 1] & g[4*k]);
         PP[k] = &p[4*k +:4];
   end
 
+  gc[0] = 1'b0;
+    for (int k = 0; k < NB; k++) begin
+      acc  = 1'b0;
+      prod = 1'b1;
+      for (int m = k; m >= 0; m--) begin
+        acc  = acc | (prod & GG[m]);
+        prod = prod & PP[m];
+      end
+      gc[k+1] = acc;
+    end
+ 
+    // carries inside each group, straight from the group carry-in
+    for (int k = 0; k < NB; k++) begin
+      c[4*k]   = gc[k];
+      c[4*k+1] = g[4*k]
+               | (p[4*k] & gc[k]);
+      c[4*k+2] = g[4*k+1]
+               | (p[4*k+1] & g[4*k])
+               | (p[4*k+1] & p[4*k] & gc[k]);
+      c[4*k+3] = g[4*k+2]
+               | (p[4*k+2] & g[4*k+1])
+               | (p[4*k+2] & p[4*k+1] & g[4*k])
+               | (p[4*k+2] & p[4*k+1] & p[4*k] & gc[k]);
+    end
+ 
+    // sum bits (final carry-out is always 0: total fits in w+2 bits)
+    sp  = p ^ c;
+    sum = sp[n-1:0];
+    
 
-           
-
-  end	  
+end    
 
 
   
