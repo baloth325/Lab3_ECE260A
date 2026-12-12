@@ -10,14 +10,19 @@ module fir4rca_u #(parameter w=16)(
 // delay pipeline for input a
   logic         [w-1:0] ar, br, cr, dr;
 
-// RIPPLE CARRY ADDER LOGIC
+// 4:2 COMPRESSOR ROW
+// Per column i:   ar + br + cr + dr + cin  =  sum + 2*(carry + cout)
+//   cout  = maj(ar,br,cr)            -> next column's cin (does NOT depend on cin,
+//                                       so there is no ripple across columns)
+//   sum   = ar^br^cr^dr^cin          -> same column of the sum vector
+//   carry = (ar^br^cr^dr) ? cin : dr -> next column of the carry vector
+  logic         [w:0]   csa2_s;   // sum vector
+  logic         [w+1:0] csa2_c;   // carry vector
+  logic         [w-1:0] co42;     // horizontal carry-out of each column
+  logic                 x12, x34, xx, cin42;
 
-  logic         [w-1:0] csa1_s; //csa1 sum vector
-  logic         [w:0]   csa1_c; //csa1 carry vector
-  logic         [w:0]   csa2_s; //csa2 sum vector
-  logic         [w+1:0] csa2_c; //csa2 carry vector
-
-  localparam n = w+2;
+// CARRY LOOKAHEAD ADDER (final stage), n = w+2 bits
+  localparam n  = w+2;
   localparam NB = (n+3)/4;
   localparam NP = NB*4;
 
@@ -30,35 +35,37 @@ module fir4rca_u #(parameter w=16)(
   logic         [w+1:0] sum;
 
   always_comb begin
-    csa1_c[0] = 1'b0;
-    for(int i=0; i<w; i++)
-      {csa1_c[i+1],csa1_s[i]} = ar[i]+br[i]+cr[i];
-  end
-  always_comb begin
+    // ---- 4:2 compressor row
     csa2_c[0] = 1'b0;
-    for(int i=0; i<w; i++)
-      {csa2_c[i+1],csa2_s[i]} = csa1_s[i]+csa1_c[i]+dr[i];
-    csa2_s[w] = csa1_c[w];
+    for (int i = 0; i < w; i++) begin
+      x12   = ar[i] ^ br[i];
+      x34   = cr[i] ^ dr[i];
+      xx    = x12 ^ x34;
+      cin42 = (i == 0) ? 1'b0 : co42[i-1];
+
+      co42[i]       = x12 ? cr[i] : ar[i];     // = maj(ar,br,cr)
+      csa2_s[i]     = xx ^ cin42;
+      csa2_c[i+1]   = xx ? cin42 : dr[i];
+    end
+    csa2_s[w]   = co42[w-1];   // last horizontal carry lands in column w
     csa2_c[w+1] = 1'b0;
 
-
-
-
-
-  cla_x = {1'b0, csa2_s};
-  xp = '0; yp = '0;
-  xp[n-1:0] = cla_x;
-  yp[n-1:0] = csa2_c;
+    // ---- final CLA: csa2_s + csa2_c, carry-in = 0
+    cla_x = {1'b0, csa2_s};
+    xp = '0; yp = '0;
+    xp[n-1:0] = cla_x;
+    yp[n-1:0] = csa2_c;
 
   g = xp & yp;
   p = xp ^ yp;
 
-
-
-  for (int k=0; k<NB; k++) begin
-	GG[k] = g[4*k+3] | (p[4*k+3]&g[4*k + 2]) | (p[4*k + 3] & p[4*k + 2] & g[4*k + 1]) | (p[4*k + 3] & p[4*k+2] & p[4*k + 1] & g[4*k]);
-        PP[k] = &p[4*k +:4];
-  end
+    for (int k = 0; k < NB; k++) begin
+      GG[k] = g[4*k+3]
+            | (p[4*k+3] & g[4*k+2])
+            | (p[4*k+3] & p[4*k+2] & g[4*k+1])
+            | (p[4*k+3] & p[4*k+2] & p[4*k+1] & g[4*k]);
+      PP[k] = &p[4*k +: 4];
+    end
 
   gc[0] = 1'b0;
     for (int k = 0; k < NB; k++) begin
