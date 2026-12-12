@@ -1,0 +1,55 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 1
+Design : fir4rca_u
+Version: Q-2019.12-SP5-3
+Date   : Sat Dec 12 12:15:20 2026
+****************************************
+
+Operating Conditions: WCCOM   Library: tcbn65gpluswc
+Wire Load Model Mode: segmented
+
+  Startpoint: cr_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: s_reg_17_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fir4rca_u          ZeroWireload          tcbn65gpluswc
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  cr_reg_1_/CP (DFQD4)                     0.00       0.00 r
+  cr_reg_1_/Q (DFQD4)                      0.12       0.12 f
+  U748/CO (FA1D1)                          0.14       0.27 f
+  U752/S (FA1D4)                           0.14       0.41 r
+  U691/ZN (OAI21D4)                        0.04       0.45 f
+  U457/ZN (ND3D3)                          0.02       0.47 r
+  U561/ZN (ND3D4)                          0.04       0.51 f
+  U226/ZN (ND2D4)                          0.03       0.54 r
+  U478/ZN (ND2D3)                          0.03       0.58 f
+  U659/ZN (ND2D2)                          0.02       0.60 r
+  U737/ZN (AOI21D2)                        0.02       0.62 f
+  U681/ZN (NR2XD1)                         0.02       0.64 r
+  s_reg_17_/D (DFD1)                       0.00       0.64 r
+  data arrival time                                   0.64
+
+  clock clk (rise edge)                    0.50       0.50
+  clock network delay (ideal)              0.00       0.50
+  s_reg_17_/CP (DFD1)                      0.00       0.50 r
+  library setup time                      -0.03       0.47
+  data required time                                  0.47
+  -----------------------------------------------------------
+  data required time                                  0.47
+  data arrival time                                  -0.64
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -0.17
+
+
+1

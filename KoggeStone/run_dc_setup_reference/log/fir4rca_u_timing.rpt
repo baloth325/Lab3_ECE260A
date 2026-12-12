@@ -1,0 +1,219 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -max_paths 5
+Design : fir4rca_u
+Version: Q-2019.12-SP5-3
+Date   : Sat Dec 12 12:14:26 2026
+****************************************
+
+Operating Conditions: WCCOM   Library: tcbn65gpluswc
+Wire Load Model Mode: segmented
+
+  Startpoint: cr_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: s_reg_17_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fir4rca_u          ZeroWireload          tcbn65gpluswc
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  cr_reg_1_/CP (DFQD4)                     0.00       0.00 r
+  cr_reg_1_/Q (DFQD4)                      0.12       0.12 f
+  U748/CO (FA1D1)                          0.14       0.27 f
+  U752/S (FA1D4)                           0.14       0.41 r
+  U691/ZN (OAI21D4)                        0.04       0.45 f
+  U457/ZN (ND3D3)                          0.02       0.47 r
+  U561/ZN (ND3D4)                          0.04       0.51 f
+  U226/ZN (ND2D4)                          0.03       0.54 r
+  U478/ZN (ND2D3)                          0.03       0.58 f
+  U659/ZN (ND2D2)                          0.02       0.60 r
+  U737/ZN (AOI21D2)                        0.02       0.62 f
+  U681/ZN (NR2XD1)                         0.02       0.64 r
+  s_reg_17_/D (DFD1)                       0.00       0.64 r
+  data arrival time                                   0.64
+
+  clock clk (rise edge)                    0.50       0.50
+  clock network delay (ideal)              0.00       0.50
+  s_reg_17_/CP (DFD1)                      0.00       0.50 r
+  library setup time                      -0.03       0.47
+  data required time                                  0.47
+  -----------------------------------------------------------
+  data required time                                  0.47
+  data arrival time                                  -0.64
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -0.17
+
+
+  Startpoint: cr_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: s_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fir4rca_u          ZeroWireload          tcbn65gpluswc
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  cr_reg_1_/CP (DFQD4)                     0.00       0.00 r
+  cr_reg_1_/Q (DFQD4)                      0.12       0.12 f
+  U748/CO (FA1D1)                          0.14       0.27 f
+  U752/S (FA1D4)                           0.15       0.41 f
+  U444/ZN (CKND2)                          0.02       0.44 r
+  U378/ZN (CKND2D2)                        0.02       0.46 f
+  U376/ZN (ND2D2)                          0.02       0.48 r
+  U441/ZN (CKND2D4)                        0.03       0.51 f
+  U255/ZN (AOI21D4)                        0.03       0.54 r
+  U724/ZN (XNR2D1)                         0.08       0.62 f
+  U723/ZN (NR2XD1)                         0.02       0.64 r
+  s_reg_5_/D (DFQD1)                       0.00       0.64 r
+  data arrival time                                   0.64
+
+  clock clk (rise edge)                    0.50       0.50
+  clock network delay (ideal)              0.00       0.50
+  s_reg_5_/CP (DFQD1)                      0.00       0.50 r
+  library setup time                      -0.03       0.47
+  data required time                                  0.47
+  -----------------------------------------------------------
+  data required time                                  0.47
+  data arrival time                                  -0.64
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -0.17
+
+
+  Startpoint: cr_reg_1_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: s_reg_16_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fir4rca_u          ZeroWireload          tcbn65gpluswc
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  cr_reg_1_/CP (DFQD4)                     0.00       0.00 r
+  cr_reg_1_/Q (DFQD4)                      0.12       0.12 f
+  U748/CO (FA1D1)                          0.14       0.27 f
+  U752/S (FA1D4)                           0.14       0.41 r
+  U691/ZN (OAI21D4)                        0.04       0.45 f
+  U457/ZN (ND3D3)                          0.02       0.47 r
+  U561/ZN (ND3D4)                          0.04       0.51 f
+  U226/ZN (ND2D4)                          0.03       0.54 r
+  U478/ZN (ND2D3)                          0.03       0.58 f
+  U644/ZN (ND2D2)                          0.02       0.60 r
+  U642/ZN (OAI22D2)                        0.02       0.62 f
+  U738/ZN (NR2XD1)                         0.02       0.64 r
+  s_reg_16_/D (DFD1)                       0.00       0.64 r
+  data arrival time                                   0.64
+
+  clock clk (rise edge)                    0.50       0.50
+  clock network delay (ideal)              0.00       0.50
+  s_reg_16_/CP (DFD1)                      0.00       0.50 r
+  library setup time                      -0.03       0.47
+  data required time                                  0.47
+  -----------------------------------------------------------
+  data required time                                  0.47
+  data arrival time                                  -0.64
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -0.17
+
+
+  Startpoint: cr_reg_11_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: s_reg_15_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fir4rca_u          ZeroWireload          tcbn65gpluswc
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  cr_reg_11_/CP (DFQD4)                    0.00       0.00 r
+  cr_reg_11_/Q (DFQD4)                     0.12       0.12 f
+  U549/ZN (XNR3D4)                         0.17       0.30 f
+  U548/ZN (XNR2D4)                         0.09       0.39 r
+  U377/ZN (NR2XD2)                         0.03       0.42 f
+  U483/ZN (NR2XD3)                         0.04       0.46 r
+  U476/ZN (ND3D4)                          0.04       0.49 f
+  U610/ZN (ND2D3)                          0.03       0.52 r
+  U683/Z (CKBD4)                           0.04       0.55 r
+  U641/ZN (ND2D2)                          0.02       0.58 f
+  U640/ZN (ND2D2)                          0.02       0.59 r
+  U240/ZN (ND2D2)                          0.02       0.62 f
+  U698/ZN (NR2XD1)                         0.03       0.64 r
+  s_reg_15_/D (DFD1)                       0.00       0.64 r
+  data arrival time                                   0.64
+
+  clock clk (rise edge)                    0.50       0.50
+  clock network delay (ideal)              0.00       0.50
+  s_reg_15_/CP (DFD1)                      0.00       0.50 r
+  library setup time                      -0.03       0.47
+  data required time                                  0.47
+  -----------------------------------------------------------
+  data required time                                  0.47
+  data arrival time                                  -0.64
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -0.17
+
+
+  Startpoint: cr_reg_5_ (rising edge-triggered flip-flop clocked by clk)
+  Endpoint: s_reg_11_ (rising edge-triggered flip-flop clocked by clk)
+  Path Group: clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  fir4rca_u          ZeroWireload          tcbn65gpluswc
+
+  Point                                    Incr       Path
+  -----------------------------------------------------------
+  clock clk (rise edge)                    0.00       0.00
+  clock network delay (ideal)              0.00       0.00
+  cr_reg_5_/CP (DFQD4)                     0.00       0.00 r
+  cr_reg_5_/Q (DFQD4)                      0.12       0.12 f
+  U237/ZN (XNR3D4)                         0.17       0.30 f
+  U234/ZN (INVD4)                          0.02       0.32 r
+  U250/ZN (CKND2D4)                        0.02       0.34 f
+  U253/ZN (ND2D4)                          0.02       0.36 r
+  U236/ZN (ND2D2)                          0.02       0.38 f
+  U235/ZN (CKND2)                          0.02       0.40 r
+  U470/ZN (NR2D4)                          0.02       0.42 f
+  U189/ZN (CKND2)                          0.02       0.44 r
+  U688/ZN (AOI21D4)                        0.02       0.46 f
+  U719/ZN (NR3D2)                          0.05       0.51 r
+  U562/ZN (ND3D2)                          0.06       0.57 f
+  U595/ZN (ND2D1)                          0.03       0.60 r
+  U676/ZN (ND2D2)                          0.02       0.62 f
+  U675/ZN (NR2XD1)                         0.02       0.64 r
+  s_reg_11_/D (DFQD1)                      0.00       0.64 r
+  data arrival time                                   0.64
+
+  clock clk (rise edge)                    0.50       0.50
+  clock network delay (ideal)              0.00       0.50
+  s_reg_11_/CP (DFQD1)                     0.00       0.50 r
+  library setup time                      -0.03       0.47
+  data required time                                  0.47
+  -----------------------------------------------------------
+  data required time                                  0.47
+  data arrival time                                  -0.64
+  -----------------------------------------------------------
+  slack (VIOLATED)                                   -0.17
+
+
+1
